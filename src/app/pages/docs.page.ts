@@ -1,11 +1,10 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { DocsLayout, DocsProvider, NavItem } from '../../lib/docs/';
-import { JsonPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { DocsLayout, DocsProvider } from '../../lib/docs/';
 @Component({
   selector: 'app-docs-index-page',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, DocsLayout, JsonPipe],
+  imports: [RouterOutlet, DocsLayout],
   template: `
   <ng-docs-layout [navItems]="navItems">
     <router-outlet />

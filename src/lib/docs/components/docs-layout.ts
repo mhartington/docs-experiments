@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { DocsTreeRoot, NavItem } from '../models';
@@ -12,194 +12,151 @@ import { DocsTreeRoot, NavItem } from '../models';
   imports: [CommonModule, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- Sidebar Navigation -->
-    <aside class="docs-sidebar">
-      <div class="docs-nav-container">
-        <nav class="docs-nav" [attr.aria-label]="'Documentation Navigation'">
-          <ng-container *ngTemplateOutlet="navList; context: { $implicit: navItems()?.children ?? []}"></ng-container>
-        </nav>
+    <div class="flex min-h-screen bg-background text-foreground">
+      @if (mobileSidebarOpen()) {
+        <button
+          type="button"
+          class="fixed inset-0 z-30 bg-black/40 md:hidden"
+          aria-label="Close sidebar"
+          (click)="closeMobileSidebar()"
+        ></button>
+      }
+
+      <aside
+        class="fixed inset-y-0 left-0 z-40 w-96 border-r border-border/70 bg-background transition-transform duration-200 ease-out md:sticky md:top-0 md:h-screen md:translate-x-0"
+        [class.translate-x-0]="mobileSidebarOpen()"
+        [class.-translate-x-full]="!mobileSidebarOpen()"
+      >
+        <div class="flex h-full flex-col">
+          <div class="border-b border-border/70 px-4 py-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold tracking-tight text-foreground">{{ navItems()?.name || 'Documentation' }}</span>
+              <button
+                type="button"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted md:hidden"
+                aria-label="Close sidebar"
+                (click)="closeMobileSidebar()"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto px-3 py-4">
+            <nav [attr.aria-label]="'Documentation Navigation'" class="space-y-1">
+              <ng-container *ngTemplateOutlet="navList; context: { $implicit: navItems()?.children ?? [], level: 0 }"></ng-container>
+            </nav>
+          </div>
+        </div>
+      </aside>
+
+      <div class="flex min-w-0 flex-1 flex-col md:ml-0">
+        <header class="sticky top-0 z-20 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+          <div class="flex h-14 items-center gap-3 px-4 md:px-6">
+            <button
+              type="button"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted md:hidden"
+              aria-label="Open sidebar"
+              (click)="openMobileSidebar()"
+            >
+              ☰
+            </button>
+            <span class="text-sm font-medium text-muted-foreground">{{ navItems()?.name || 'Documentation' }}</span>
+          </div>
+        </header>
+
+        <main class="min-w-0 flex-1 px-4 py-6 md:px-8">
+          <div class="mx-auto w-full max-w-4xl">
+            <ng-content />
+          </div>
+        </main>
       </div>
-    </aside>
+    </div>
 
-    <!-- Main Content -->
-    <main class="docs-main">
-      <ng-content/>
-    </main>
-
-    <ng-template #navList let-items>
+    <ng-template #navList let-items let-level="level">
       @for (item of items; track item.slug) {
-        <div class="docs-nav-item">
+        <div class="space-y-1">
           @if (item.type === 'page') {
             <a
               [routerLink]="item.url || item.slug"
-              routerLinkActive="active"
+              routerLinkActive
+              [routerLinkActive]="[]"
+              #pageLinkRla="routerLinkActive"
               [routerLinkActiveOptions]="{ exact: true }"
-              class="docs-nav-link"
+              class="block rounded-md px-2 py-1.5 text-sm transition-colors"
+              [class.font-medium]="pageLinkRla.isActive"
+              [class.text-primary]="pageLinkRla.isActive"
+              [class.bg-muted]="pageLinkRla.isActive"
+              [class.text-foreground]="!pageLinkRla.isActive"
+              [class.hover:bg-muted]="!pageLinkRla.isActive"
+              [style.padding-left.rem]="0.5 + level * 0.75"
+              (click)="closeMobileSidebar()"
             >
-              {{ item.name }} {{item.type}}
+              {{ item.name }}
             </a>
-          } @else {
-            <div class="docs-folder-row">
+          }
+          @else {
+            <div
+              class="group flex items-center gap-1 rounded-md pr-1 transition-colors hover:bg-muted"
+              [style.padding-left.rem]="0.5 + level * 0.75"
+            >
               @if (item.index) {
                 <a
                   [routerLink]="item.index.url || item.index.slug"
-                  routerLinkActive="active"
+                  routerLinkActive
+                  [routerLinkActive]="[]"
                   #folderIndexRla="routerLinkActive"
                   [routerLinkActiveOptions]="{ exact: true }"
-                  class="docs-nav-link docs-folder-link"
+                  class="flex-1 rounded-md py-1.5 text-sm font-medium transition-colors"
+                  [ngClass]="folderIndexLinkClasses(folderIndexRla.isActive, item.slug)"
                   (click)="onFolderIndexClick($event, item.slug, folderIndexRla.isActive)"
                 >
-                  {{ item.index.name }} {{item.type}}
+                  {{ item.index.name }}
                 </a>
-              } 
-              @else {
+              } @else {
                 <button
                   type="button"
-                  class="docs-nav-link docs-folder-link docs-folder-button"
+                  class="flex-1 rounded-md py-1.5 text-left text-sm font-medium text-foreground"
                   (click)="toggleFolder(item.slug)"
                 >
-                  {{ item.name }} {{item.type}}
+                  {{ item.name }}
                 </button>
               }
 
-              <span
-                class="docs-folder-chevron"
-                [class.expanded]="isExpanded(item.slug)"
-                [attr.aria-hidden]="true"
-              >▸</span>
+              <button
+                type="button"
+                class="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-background"
+                [attr.aria-label]="'Toggle ' + item.name"
+                (click)="onFolderToggleClick($event, item.slug)"
+              >
+                <span class="inline-flex transition-transform duration-200" [class.rotate-90]="isExpanded(item.slug)">▸</span>
+              </button>
             </div>
 
             @if (item.children && item.children.length > 0 && isExpanded(item.slug)) {
-              <div class="docs-nav-children">
-                <ng-container *ngTemplateOutlet="navList; context: { $implicit: item.children }"></ng-container>
+              <div>
+                <ng-container *ngTemplateOutlet="navList; context: { $implicit: item.children, level: level + 1 }"></ng-container>
               </div>
             }
           }
         </div>
       }
     </ng-template>
-  `,
-  styles: `
-    :host {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 2rem;
-      min-height: 100vh;
-      padding: 2rem;
-    }
 
-    .docs-sidebar {
-      position: sticky;
-      top: 2rem;
-      height: fit-content;
-      border-right: 1px solid var(--border-color, #e5e7eb);
-      padding-right: 1.5rem;
-    }
-
-    .docs-nav-container {
-      max-height: calc(100vh - 4rem);
-      overflow-y: auto;
-    }
-
-    .docs-nav {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .docs-nav-item {
-      margin-bottom: 0.5rem;
-    }
-
-    .docs-nav-link {
-      display: block;
-      padding: 0.5rem 0;
-      color: var(--text-color, #1f2937);
-      text-decoration: none;
-      font-size: 0.875rem;
-      transition: color 0.2s;
-    }
-
-    .docs-nav-link:hover {
-      color: var(--primary-color, #3b82f6);
-    }
-
-    .docs-nav-link.active {
-      font-weight: 600;
-      color: var(--primary-color, #3b82f6);
-    }
-
-    .docs-folder-row {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      border-radius: 0.25rem;
-      padding: 0 0.25rem;
-    }
-
-    .docs-folder-row:hover {
-      background: var(--hover-bg, #f9fafb);
-    }
-
-    .docs-folder-chevron {
-      color: var(--text-secondary, #6b7280);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.25rem;
-      height: 1.25rem;
-      margin-left: auto;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-
-    .docs-folder-chevron.expanded {
-      transform: rotate(90deg);
-    }
-
-    .docs-folder-link {
-      padding: 0.25rem 0;
-      flex: 1;
-    }
-
-    .docs-folder-button {
-      border: 0;
-      background: transparent;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .docs-nav-children {
-      padding-left: 1rem;
-      margin: 0.25rem 0 0 0;
-      border-left: 1px solid var(--border-color, #e5e7eb);
-    }
-
-    .docs-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    @media (max-width: 768px) {
-      :host {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-
-      .docs-sidebar {
-        position: relative;
-        top: 0;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color, #e5e7eb);
-        padding-right: 0;
-        padding-bottom: 1.5rem;
-      }
-    }
   `,
 })
 export class DocsLayout {
   navItems = input<DocsTreeRoot>();
   private collapsedFolders = new Set<string>();
+  readonly mobileSidebarOpen = signal(false);
+
+  openMobileSidebar(): void {
+    this.mobileSidebarOpen.set(true);
+  }
+
+  closeMobileSidebar(): void {
+    this.mobileSidebarOpen.set(false);
+  }
 
   isExpanded(slug: string): boolean {
     return !this.collapsedFolders.has(slug);
@@ -218,6 +175,22 @@ export class DocsLayout {
     event.stopPropagation();
     if (isActive) {
       this.toggleFolder(slug);
+      return;
     }
+    this.closeMobileSidebar();
+  }
+
+  onFolderToggleClick(event: MouseEvent, slug: string): void {
+    event.stopPropagation();
+    this.toggleFolder(slug);
+  }
+
+  folderIndexLinkClasses(isActive: boolean, slug: string): Record<string, boolean> {
+    const expanded = this.isExpanded(slug);
+    return {
+      'text-primary': isActive && expanded,
+      'text-foreground': !isActive || !expanded,
+      'hover:text-foreground': !isActive || !expanded,
+    };
   }
 }

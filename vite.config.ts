@@ -17,9 +17,9 @@ export default defineConfig(({ mode }) => ({
       content: {
         highlighter: 'shiki',
       },
-      prerender: {
-        routes: ['/blog', '/blog/2022-12-27-my-first-post'],
-      },
+      // prerender: {
+      //   routes: ['/blog', '/blog/2022-12-27-my-first-post'],
+      // },
     }),
     tailwindcss()
   ],

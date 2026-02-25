@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, InjectionToken, Provider, Signal } from '@angular/core';
 import { NavItem, Doc, DocsTreeRoot } from '../models';
-import { injectContentFiles, injectContentFileLoader, parseRawContentFile } from '@analogjs/content';
+import { injectContentFiles, injectContentFileLoader, parseRawContentFile, ContentRenderer } from '@analogjs/content';
 import { contentFileResource } from '@analogjs/content/resources';
 
 export interface DocumentationSourceOptions {
@@ -53,6 +53,8 @@ export class DocsProvider implements DocsApi {
   private pageTreeRoot: DocsTreeRoot = this.createRootTree('Docs');
   private readonly contentFileLoaderFactory = injectContentFileLoader();
 
+  // readonly renderer = inject(ContentRenderer);
+  
   /** Builds the initial docs registry and navigation tree from configured content files. */
   constructor() {
     this.initializeRegistry();

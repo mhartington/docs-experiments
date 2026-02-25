@@ -1,2 +1,202 @@
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.45 0.18 250);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0.005 250);
+  --secondary-foreground: oklch(0.25 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.955 0.01 250);
+  --accent-foreground: oklch(0.25 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.915 0 0);
+  --input: oklch(0.915 0 0);
+  --ring: oklch(0.45 0.18 250);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.975 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.45 0.18 250);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.945 0.01 250);
+  --sidebar-accent-foreground: oklch(0.25 0 0);
+  --sidebar-border: oklch(0.915 0 0);
+  --sidebar-ring: oklch(0.45 0.18 250);
+}
+
+.dark {
+  --background: oklch(0.13 0.005 250);
+  --foreground: oklch(0.93 0 0);
+  --card: oklch(0.16 0.005 250);
+  --card-foreground: oklch(0.93 0 0);
+  --popover: oklch(0.16 0.005 250);
+  --popover-foreground: oklch(0.93 0 0);
+  --primary: oklch(0.6 0.2 250);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.2 0.01 250);
+  --secondary-foreground: oklch(0.93 0 0);
+  --muted: oklch(0.22 0.005 250);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.22 0.01 250);
+  --accent-foreground: oklch(0.93 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.25 0.005 250);
+  --input: oklch(0.25 0.005 250);
+  --ring: oklch(0.6 0.2 250);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.15 0.005 250);
+  --sidebar-foreground: oklch(0.93 0 0);
+  --sidebar-primary: oklch(0.6 0.2 250);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.2 0.01 250);
+  --sidebar-accent-foreground: oklch(0.93 0 0);
+  --sidebar-border: oklch(0.25 0.005 250);
+  --sidebar-ring: oklch(0.6 0.2 250);
+}
+
+@theme inline {
+  /* --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Documentation prose styles */
+.prose-docs h1 {
+  @apply mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl;
+}
+
+.prose-docs h2 {
+  @apply mt-10 mb-4 text-xl font-semibold tracking-tight text-foreground scroll-mt-20;
+}
+
+.prose-docs h2:first-child {
+  @apply mt-0;
+}
+
+.prose-docs h3 {
+  @apply mt-8 mb-3 text-lg font-semibold tracking-tight text-foreground scroll-mt-20;
+}
+
+.prose-docs h4 {
+  @apply mt-6 mb-2 text-base font-semibold tracking-tight text-foreground scroll-mt-20;
+}
+
+.prose-docs p {
+  @apply mb-4 text-[15px] leading-7 text-muted-foreground;
+}
+
+.prose-docs p:last-child {
+  @apply mb-0;
+}
+
+.prose-docs ul {
+  @apply mb-4 ml-6 list-disc;
+}
+
+.prose-docs ol {
+  @apply mb-4 ml-6 list-decimal;
+}
+
+.prose-docs li {
+  @apply mb-1.5 text-[15px] leading-7 text-muted-foreground;
+}
+
+.prose-docs li strong {
+  @apply text-foreground;
+}
+
+.prose-docs code {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[13px] text-foreground;
+}
+
+.prose-docs pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose-docs pre {
+  @apply my-4 overflow-x-auto rounded-lg border border-border/70 bg-muted/30 p-4;
+}
+
+.prose-docs hr {
+  @apply my-8 border-border/70;
+}
+
+.prose-docs a {
+  @apply text-primary underline underline-offset-4 hover:text-primary/80;
+}
+
+.prose-docs strong {
+  @apply font-semibold text-foreground;
+}
+
+.prose-docs section + section {
+  @apply mt-2;
+}
+
+.prose-docs blockquote {
+  @apply border-l-2 border-primary/30 pl-4 italic text-muted-foreground;
+}
