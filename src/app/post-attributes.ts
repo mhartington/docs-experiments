@@ -4,3 +4,8 @@ export default interface PostAttributes {
   description: string;
   coverImage: string;
 }
+export type DocsAttributes = {
+  title: string;
+  description?: string 
+  imgage? : string
+}

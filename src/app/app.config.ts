@@ -7,20 +7,33 @@ import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import {
+  provideClientHydration,
+  withEventReplay,
+} from '@angular/platform-browser';
 import { provideFileRouter, requestContextInterceptor } from '@analogjs/router';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { withShikiHighlighter } from '@analogjs/content/shiki-highlighter';
+import { withDocumentationSource } from '../lib/docs/services/docs.provider';
+import { DocsAttributes } from './post-attributes';
+import { withComponentInputBinding } from '@angular/router';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideFileRouter(),
+    provideFileRouter(withComponentInputBinding()),
     provideHttpClient(
       withFetch(),
-      withInterceptors([requestContextInterceptor])
+      withInterceptors([requestContextInterceptor]),
     ),
     provideClientHydration(withEventReplay()),
-    provideContent(withMarkdownRenderer(), withShikiHighlighter()),
+    provideContent(
+      withMarkdownRenderer(),
+      withShikiHighlighter(),
+      withDocumentationSource<DocsAttributes>({
+        dir: 'src/content/docs',
+        baseUrl: '/docs',
+      }),
+    ),
   ],
 };
