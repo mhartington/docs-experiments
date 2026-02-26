@@ -19,7 +19,6 @@ import { JsonPipe } from '@angular/common';
   standalone: true,
 
   template: `
-  <pre>{{ slug() }}</pre>
    @let page = source.value();
 
    @if (page) {
@@ -41,9 +40,9 @@ import { JsonPipe } from '@angular/common';
     // DocsTitle,
     // DocsDescription,
     // DocsBody,
-    MarkdownComponent,
+    // MarkdownComponent,
     // DocsToc,
-    JsonPipe,
+    // JsonPipe,
   ],
 })
 export default class DocsOptionalCatchAllPageComponent {

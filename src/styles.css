@@ -74,6 +74,9 @@
   --sidebar-ring: oklch(0.6 0.2 250);
 }
 
+
+
+
 @theme inline {
   /* --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; */
@@ -115,6 +118,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+
+
+
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -122,6 +129,12 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h2, h3, h4 { scroll-margin-top: 96px; }
 }
 
 /* Documentation prose styles */

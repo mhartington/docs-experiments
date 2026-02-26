@@ -88,7 +88,7 @@ import { DocsTreeRoot, NavItem } from '../models';
               [class.text-primary]="pageLinkRla.isActive"
               [class.bg-muted]="pageLinkRla.isActive"
               [class.text-foreground]="!pageLinkRla.isActive"
-              [class.hover:bg-muted]="!pageLinkRla.isActive"
+             
               [style.padding-left.rem]="0.5 + level * 0.75"
               (click)="closeMobileSidebar()"
             >
@@ -97,7 +97,7 @@ import { DocsTreeRoot, NavItem } from '../models';
           }
           @else {
             <div
-              class="group flex items-center gap-1 rounded-md pr-1 transition-colors hover:bg-muted"
+              class="group flex items-center gap-1 rounded-md pr-1 transition-colors"
               [style.padding-left.rem]="0.5 + level * 0.75"
             >
               @if (item.index) {
@@ -125,7 +125,7 @@ import { DocsTreeRoot, NavItem } from '../models';
 
               <button
                 type="button"
-                class="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground hover:bg-background"
+                class="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground "
                 [attr.aria-label]="'Toggle ' + item.name"
                 (click)="onFolderToggleClick($event, item.slug)"
               >

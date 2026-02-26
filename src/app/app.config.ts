@@ -16,12 +16,16 @@ import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { withShikiHighlighter } from '@analogjs/content/shiki-highlighter';
 import { withDocumentationSource } from '../lib/docs/services/docs.provider';
 import { DocsAttributes } from './post-attributes';
-import { withComponentInputBinding } from '@angular/router';
+import { withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideFileRouter(withComponentInputBinding()),
+    provideFileRouter(withComponentInputBinding(),
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled',
+        scrollPositionRestoration: 'enabled',
+      })),
     provideHttpClient(
       withFetch(),
       withInterceptors([requestContextInterceptor]),
