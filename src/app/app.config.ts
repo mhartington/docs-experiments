@@ -12,11 +12,15 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import { provideFileRouter, requestContextInterceptor } from '@analogjs/router';
-import { provideContent, withMarkdownRenderer } from '@analogjs/content';
-import { withShikiHighlighter } from '@analogjs/content/shiki-highlighter';
 import { withDocumentationSource } from '../lib/docs/services/docs.provider';
 import { DocsAttributes } from './post-attributes';
 import { withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import { provideContent } from '@analogjs/content';
+import {
+  withRemarkPlugin,
+  withRemarkRenderer,
+} from '../lib/docs/services/remark-renderer.provider';
+import remarkGfm from 'remark-gfm';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -32,8 +36,8 @@ export const appConfig: ApplicationConfig = {
     ),
     provideClientHydration(withEventReplay()),
     provideContent(
-      withMarkdownRenderer(),
-      withShikiHighlighter(),
+      withRemarkRenderer(),
+      withRemarkPlugin(remarkGfm),
       withDocumentationSource<DocsAttributes>({
         dir: 'src/content/docs',
         baseUrl: '/docs',

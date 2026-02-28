@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, InjectionToken, Provider, Signal } from '@angular/core';
+import { computed, effect, inject, Injectable, InjectionToken, Provider, Signal, signal } from '@angular/core';
 import { NavItem, Doc, DocsTreeRoot } from '../models';
 import { injectContentFiles, injectContentFileLoader, parseRawContentFile, ContentRenderer } from '@analogjs/content';
 import { contentFileResource } from '@analogjs/content/resources';
@@ -44,6 +44,10 @@ export interface DocsApi {
 
 }
 
+export type TocItem = { id: string; level: number; text: string };
+export type ContentResourceWithToc<T extends Record<string, any>> =
+  ReturnType<typeof contentFileResource<T>> & { toc: Signal<TocItem[]> };
+
 @Injectable({
   providedIn: 'root',
 })
@@ -52,8 +56,7 @@ export class DocsProvider implements DocsApi {
   private readonly docsRegistry = new Map<string, Doc>();
   private pageTreeRoot: DocsTreeRoot = this.createRootTree('Docs');
   private readonly contentFileLoaderFactory = injectContentFileLoader();
-
-  // readonly renderer = inject(ContentRenderer);
+  private readonly renderer = inject(ContentRenderer);
   
   /** Builds the initial docs registry and navigation tree from configured content files. */
   constructor() {
@@ -61,9 +64,34 @@ export class DocsProvider implements DocsApi {
   }
 
 
-  getPage<T extends Record<string, any>>(slug: Signal<string>): ReturnType<typeof contentFileResource<T>> {
+  getPage<T extends Record<string, any>>(slug: Signal<string>): ContentResourceWithToc<T> {
     const filePath = computed(() => this.docsOptions?.baseUrl + '/' + slug());
-    return contentFileResource<T>(filePath);
+    const resource = contentFileResource<T>(filePath);
+    const toc = signal<TocItem[]>([]);
+    let requestId = 0;
+
+    effect(() => {
+      const page = resource.value();
+      const content = page?.content;
+
+      if (typeof content !== 'string' || !content.trim()) {
+        toc.set([]);
+        return;
+      }
+
+      const currentRequestId = ++requestId;
+      void this.renderer.render(content).then(() => {
+        if (currentRequestId !== requestId) {
+          return;
+        }
+        toc.set(this.renderer.getContentHeadings() as TocItem[]);
+      });
+    });
+
+    return {
+      ...resource,
+      toc: toc.asReadonly(),
+    };
   }
 
   /** Exposes the computed docs navigation tree for rendering. */

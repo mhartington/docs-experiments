@@ -1,4 +1,4 @@
-import { afterNextRender, Component, Injector, OnDestroy, computed, effect, inject, input, runInInjectionContext, signal, type AfterRenderRef } from '@angular/core';
+import { afterNextRender, Component, Injector, computed, effect, inject, input, runInInjectionContext, type AfterRenderRef, type Signal } from '@angular/core';
 import { ContentRenderer, MarkdownComponent } from '@analogjs/content';
 import { JsonPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -25,8 +25,8 @@ import { RouterLink } from '@angular/router';
             <analog-markdown class="prose-docs max-w-none" [content]="pageData['content']"></analog-markdown>
           </div>
         </article>
-        <pre>{{ toc() | json }}</pre>
-        @if (toc().length > 0) {
+        <!-- <pre>{{ toc() | json }}</pre> -->
+        <!-- @if (toc().length > 0) {
           <aside class="hidden xl:block">
             <div class="sticky top-24">
               <p class="mb-3 text-sm font-semibold text-foreground">On this page</p>
@@ -49,7 +49,7 @@ import { RouterLink } from '@angular/router';
               </nav>
             </div>
           </aside>
-        }
+        } -->
       </div>
     }
   `,
@@ -57,15 +57,18 @@ import { RouterLink } from '@angular/router';
 export class DocsPage {
   private readonly renderer = inject(ContentRenderer);
 
+  // readonly toc = this.renderer.();
 
   readonly page = input<Record<string, any> | null | undefined>(undefined);
   readonly slug = input('');
   readonly sectionLabel = input('Documentation');
 
-  readonly toc = signal<Array<{ id: string; level: number; text: string }>>([]);
+  // private readonly headingsSignal = this.resolveHeadingsSignal();
+  // readonly toc = computed(() =>
+  //   this.headingsSignal().filter((heading) => heading.level >= 2 && heading.level <= 4)
+  // );
 
-  private refreshRef?: AfterRenderRef;
-  private readonly injector = inject(Injector);
+
 
 
   readonly pageTitle = computed(() => {
@@ -78,26 +81,33 @@ export class DocsPage {
   });
 
   constructor() {
-    // TODO TOC is not upddating reliably.
+    // TODO TOC is not updating reliably.
     // Ask Brandon is if he has any ideas
-    effect(() => {
-      const page = this.page();
-      if (!page?.['content']) {
-        this.toc.set([]);
-        this.refreshRef?.destroy();
-        return;
-      }
+  //   effect(() => {
+  //     const page = this.page();
+  //     if (!page?.['content']) {
+  //       this.refreshRef?.destroy();
+  //       return;
+  //     }
 
-      this.refreshRef?.destroy();
-      this.refreshRef = runInInjectionContext(this.injector, () =>
-        afterNextRender(() => {
-          console.log('getting content headings');
+  //     this.refreshRef?.destroy();
+  //     this.refreshRef = runInInjectionContext(this.injector, () =>
+  //       afterNextRender(() => {
+  //         void this.renderer.render(page['content']);
+  //       })
+  //     );
+  //   });
+  // }
 
-          const headings = this.renderer.getContentHeadings();
-          console.log(headings);
-          this.toc.set(headings);
-        })
-      );
-    });
+  // private resolveHeadingsSignal(): Signal<Array<{ id: string; level: number; text: string }>> {
+  //   const maybeSignalRenderer = this.renderer as ContentRenderer & {
+  //     getContentHeadingsSignal?: () => Signal<Array<{ id: string; level: number; text: string }>>;
+  //   };
+
+  //   if (maybeSignalRenderer.getContentHeadingsSignal) {
+  //     return maybeSignalRenderer.getContentHeadingsSignal();
+  //   }
+
+  //   return computed(() => this.renderer.getContentHeadings());
   }
 }

@@ -3,6 +3,7 @@ export * from './models/index';
 
 // Export services
 export * from './services/docs.provider';
+export * from './services/remark-renderer.provider';
 
 // Export components
 export { DocsLayout } from './components/docs-layout';
