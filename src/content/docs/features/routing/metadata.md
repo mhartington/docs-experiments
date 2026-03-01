@@ -9,7 +9,7 @@ Additional metadata to add to the generated route config for each route can be d
 
 ## Defining Route Metadata
 
-```ts
+```angular-ts
 import { Component } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
 
@@ -60,7 +60,7 @@ Redirect route files should not export a component.
 
 It's also possible to define nested redirect routes. For the following file structure:
 
-```
+```txt
 src/
 └── app/
     └── pages/

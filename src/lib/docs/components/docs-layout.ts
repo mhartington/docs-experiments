@@ -12,28 +12,43 @@ import { DocsTreeRoot, NavItem } from '../models';
   imports: [CommonModule, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="flex min-h-screen bg-background text-foreground">
+    <div class="flex min-h-screen flex-col bg-background text-foreground">
+      <header class="sticky top-0 z-20 border-b border-border/70 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
+        <div class="flex h-14 items-center gap-3 px-4 md:px-6">
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted md:hidden"
+            aria-label="Open sidebar"
+            (click)="openMobileSidebar()"
+          >
+            ☰
+          </button>
+          <span class="text-sm font-medium text-muted-foreground">{{ navItems()?.name || 'Documentation' }}</span>
+        </div>
+      </header>
+
+      <div class="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[24rem_minmax(0,1fr)]">
       @if (mobileSidebarOpen()) {
         <button
           type="button"
-          class="fixed inset-0 z-30 bg-black/40 md:hidden"
+          class="fixed inset-x-0 bottom-0 top-14 z-30 bg-black/40 md:hidden"
           aria-label="Close sidebar"
           (click)="closeMobileSidebar()"
         ></button>
       }
 
       <aside
-        class="fixed inset-y-0 left-0 z-40 w-96 border-r border-border/70 bg-background transition-transform duration-200 ease-out md:sticky md:top-0 md:h-screen md:translate-x-0"
+        class="fixed bottom-0 left-0 top-14 z-40 w-96 border-r border-border/70 bg-background transition-transform duration-200 ease-out md:col-start-1 md:sticky md:top-14 md:h-[calc(100vh-3.5rem)] md:translate-x-0"
         [class.translate-x-0]="mobileSidebarOpen()"
         [class.-translate-x-full]="!mobileSidebarOpen()"
       >
         <div class="flex h-full flex-col">
-          <div class="border-b border-border/70 px-4 py-4">
+          <div class="border-b border-border/70 px-4 py-4  md:hidden">
             <div class="flex items-center justify-between">
               <span class="text-sm font-semibold tracking-tight text-foreground">{{ navItems()?.name || 'Documentation' }}</span>
               <button
                 type="button"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted md:hidden"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted "
                 aria-label="Close sidebar"
                 (click)="closeMobileSidebar()"
               >
@@ -50,26 +65,11 @@ import { DocsTreeRoot, NavItem } from '../models';
         </div>
       </aside>
 
-      <div class="flex min-w-0 flex-1 flex-col md:ml-0">
-        <header class="sticky top-0 z-20 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-          <div class="flex h-14 items-center gap-3 px-4 md:px-6">
-            <button
-              type="button"
-              class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted md:hidden"
-              aria-label="Open sidebar"
-              (click)="openMobileSidebar()"
-            >
-              ☰
-            </button>
-            <span class="text-sm font-medium text-muted-foreground">{{ navItems()?.name || 'Documentation' }}</span>
-          </div>
-        </header>
-
-        <main class="min-w-0 flex-1 px-4 py-6 md:px-8">
-          <div class="mx-auto w-full max-w-4xl">
-            <ng-content />
-          </div>
-        </main>
+      <main class="">
+          <ng-content />
+        
+        
+      </main>
       </div>
     </div>
 

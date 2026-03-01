@@ -16,12 +16,22 @@ export default defineConfig(({ mode }) => ({
     analog({
       content: {
         highlighter: 'shiki',
+        shikiOptions: {
+          highlight: {
+            themes: { light: 'github-light', dark: 'github-dark' },
+            defaultColor: false,
+          },
+          highlighter: {
+            additionalLangs: ['markdown', 'diff', 'mermaid'],
+            themes: ['github-light', 'github-dark'],
+          },
+        },
       },
       // prerender: {
       //   routes: ['/blog', '/blog/2022-12-27-my-first-post'],
       // },
     }),
-    tailwindcss()
+    tailwindcss(),
   ],
   test: {
     globals: true,

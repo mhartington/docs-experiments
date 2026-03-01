@@ -55,43 +55,16 @@ export class DocsProvider implements DocsApi {
   private readonly docsOptions = inject(DOCUMENTATION_SOURCE_TOKEN);
   private readonly docsRegistry = new Map<string, Doc>();
   private pageTreeRoot: DocsTreeRoot = this.createRootTree('Docs');
-  private readonly contentFileLoaderFactory = injectContentFileLoader();
-  private readonly renderer = inject(ContentRenderer);
-  
+
   /** Builds the initial docs registry and navigation tree from configured content files. */
   constructor() {
     this.initializeRegistry();
   }
 
 
-  getPage<T extends Record<string, any>>(slug: Signal<string>): ContentResourceWithToc<T> {
+  getPage<T extends Record<string, any>>(slug: Signal<string>): ReturnType<typeof contentFileResource<T>> {
     const filePath = computed(() => this.docsOptions?.baseUrl + '/' + slug());
-    const resource = contentFileResource<T>(filePath);
-    const toc = signal<TocItem[]>([]);
-    let requestId = 0;
-
-    effect(() => {
-      const page = resource.value();
-      const content = page?.content;
-
-      if (typeof content !== 'string' || !content.trim()) {
-        toc.set([]);
-        return;
-      }
-
-      const currentRequestId = ++requestId;
-      void this.renderer.render(content).then(() => {
-        if (currentRequestId !== requestId) {
-          return;
-        }
-        toc.set(this.renderer.getContentHeadings() as TocItem[]);
-      });
-    });
-
-    return {
-      ...resource,
-      toc: toc.asReadonly(),
-    };
+    return contentFileResource<T>(filePath);
   }
 
   /** Exposes the computed docs navigation tree for rendering. */
