@@ -8,5 +8,7 @@ export * from './services/remark-renderer.provider';
 // Export components
 export { DocsLayout } from './components/docs-layout';
 export { DocsPage} from './components/docs-page';
+export { DocsTitle, DocsDescription } from './components/docs-title';
+
 export { DocsToc } from './components/docs-toc';
 export { DocsTocCollapsed } from './components/docs-toc-collapsed';

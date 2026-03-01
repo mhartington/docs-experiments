@@ -5,7 +5,10 @@ import {
   Doc,
   DocsPage,
   DocsProvider,
+  DocsTitle,
+  DocsDescription,
 } from '../../../lib/docs';
+import { MarkdownComponent } from '@analogjs/content';
 
 @Component({
   selector: 'app-docs-optional-catchall-page',
@@ -14,10 +17,15 @@ import {
   template: `
    @let page = source.value();
    @if (page) {
-      <ng-docs-page [page]="page" [slug]="slug()" [toc]="page.toc ?? []"></ng-docs-page>
+      
+      <ng-docs-page [page]="page" [toc]="page.toc ?? []">
+      <ng-docs-title [title]="page.attributes.title" />
+      <ng-docs-description [description]="page.attributes.description ?? ''" />
+      <analog-markdown class="prose-docs max-w-none" [content]="page.content" />
+      </ng-docs-page>
     }
   `,
-  imports: [DocsPage],
+  imports: [DocsPage, DocsTitle, DocsDescription, MarkdownComponent],
 })
 export default class DocsOptionalCatchAllPageComponent {
   private docsProvider = inject(DocsProvider);

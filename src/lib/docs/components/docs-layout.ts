@@ -17,7 +17,7 @@ import { DocsTreeRoot, NavItem } from '../models';
         <div class="flex h-14 items-center gap-3 px-4 md:px-6">
           <button
             type="button"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted md:hidden"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-md border text-muted-foreground hover:bg-muted lg:hidden"
             aria-label="Open sidebar"
             (click)="openMobileSidebar()"
           >
@@ -27,23 +27,23 @@ import { DocsTreeRoot, NavItem } from '../models';
         </div>
       </header>
 
-      <div class="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[24rem_minmax(0,1fr)]">
+      <div class="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[20rem_minmax(0,1fr)]">
       @if (mobileSidebarOpen()) {
         <button
           type="button"
-          class="fixed inset-x-0 bottom-0 top-14 z-30 bg-black/40 md:hidden"
+          class="fixed inset-x-0 bottom-0 top-14 z-30 bg-black/40 lg:hidden"
           aria-label="Close sidebar"
           (click)="closeMobileSidebar()"
         ></button>
       }
 
       <aside
-        class="fixed bottom-0 left-0 top-14 z-40 border-r border-border/70 bg-background transition-transform duration-200 ease-out md:col-start-1 md:sticky md:top-14 md:h-[calc(100vh-3.5rem)] md:translate-x-0"
+        class="fixed bottom-0 left-0 top-14 z-40 border-r border-border/70 bg-background transition-transform duration-200 ease-out lg:col-start-1 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:translate-x-0"
         [class.translate-x-0]="mobileSidebarOpen()"
         [class.-translate-x-full]="!mobileSidebarOpen()"
       >
         <div class="flex h-full flex-col">
-          <div class="border-b border-border/70 px-4 py-4  md:hidden">
+          <div class="border-b border-border/70 px-4 py-4  lg:hidden">
             <div class="flex items-center justify-between">
               <span class="text-sm font-semibold tracking-tight text-foreground">{{ navItems()?.name || 'Documentation' }}</span>
               <button
@@ -67,8 +67,7 @@ import { DocsTreeRoot, NavItem } from '../models';
 
       <main class="">
           <ng-content />
-        
-        
+  
       </main>
       </div>
     </div>

@@ -139,7 +139,7 @@
   h2, h3, h4 { scroll-margin-top: 200px; }
 }
 
-/* Documentation prose styles */
+Documentation prose styles
 .prose-docs h1 {
   @apply mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl;
 }
