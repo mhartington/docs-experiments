@@ -4,8 +4,6 @@ description: "[Storybook](https://storybook.js.org) is a frontend workshop for b
 ---
 
 
-# Using Storybook with Angular and Vite
-
 [Storybook](https://storybook.js.org) is a frontend workshop for building UI components and pages in isolation.
 
 By default, Angular and Storybook uses Webpack to build and serve the Storybook application.

@@ -3,8 +3,6 @@ title: "Using Vitest with An Angular Project"
 description: "import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'"
 ---
 
-# Using Vitest with An Angular Project
-
 [Vitest](https://vitest.dev) can be added to **_any_** existing Angular project with a few steps.
 
 ## Automated Setup Using a Schematic/Generator

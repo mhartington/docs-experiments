@@ -3,8 +3,6 @@ title: "Building Static Sites"
 description: "Analog supports Static Site Generation when building for deployment."
 ---
 
-# Building Static Sites
-
 Analog supports Static Site Generation when building for deployment. This includes prerendering provided routes to static HTML files along with the client-side application.
 
 ## Static Site Generation

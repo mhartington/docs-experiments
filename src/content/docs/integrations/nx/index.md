@@ -4,8 +4,6 @@ description: "Analog provides integration with Nx monorepos and workspaces throu
 ---
 
 
-# Nx
-
 Analog provides integration with Nx monorepos and workspaces through a workspace preset and an application generator. An Analog application can be created as a standalone project or added to an existing Nx workspace.
 
 ## Overview

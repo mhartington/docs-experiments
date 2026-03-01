@@ -3,8 +3,6 @@ title: "Route Metadata"
 description: "Additional metadata to add to the generated route config for each route can be done using the RouteMeta type."
 ---
 
-# Route Metadata
-
 Additional metadata to add to the generated route config for each route can be done using the `RouteMeta` type. This is where you can define the page title, any necessary guards, resolvers, providers, and more.
 
 ## Defining Route Metadata
@@ -53,14 +51,12 @@ export const routeMeta: RouteMeta = {
 The example above is a redirect from the `/` route to the `/home` route.
 
 :::tip
-
 Redirect route files should not export a component.
-
 :::
 
 It's also possible to define nested redirect routes. For the following file structure:
 
-```
+:::filetree
 src/
 └── app/
     └── pages/
@@ -68,7 +64,7 @@ src/
             ├── index.page.ts
             ├── new-york.page.ts
             └── san-francisco.page.ts
-```
+:::
 
 and the following `routeMeta` definition to the `src/app/pages/cities/index.page.ts` file:
 
@@ -84,9 +80,7 @@ export const routeMeta: RouteMeta = {
 Navigating to `/cities` redirects to `/cities/new-york`.
 
 :::note
-
-Nested redirects always require an absolute path.
-
+Nested redirects always require an absolute path. 
 :::
 
 ## Route Meta Tags

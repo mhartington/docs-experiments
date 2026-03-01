@@ -3,8 +3,6 @@ title: "Form Server Actions"
 description: "Analog supports server-side handling of form submissions and validation."
 ---
 
-# Form Server Actions
-
 Analog supports server-side handling of form submissions and validation.
 
 <div className="video-container">

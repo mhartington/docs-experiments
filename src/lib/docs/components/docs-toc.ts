@@ -26,8 +26,11 @@ import { TocObserverService } from '../services/toc-observer.service';
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-start-icon lucide-text-align-start inline-block w-5 mr-2"><path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/></svg>
         <span>On this page</span>
       </p>
-        <nav aria-label="Table of contents">
-          <div class="relative">
+        <nav
+          aria-label="Table of contents"
+          class="max-h-[calc(100vh-7rem)] overflow-y-auto pr-2"
+        >
+          <div class="relative pb-9">
             <span
               aria-hidden="true"
               class="pointer-events-none absolute -left-px top-0 h-px w-0.5 origin-top rounded-full bg-primary transition-transform duration-200 ease-out will-change-transform"
@@ -146,23 +149,17 @@ export class DocsToc {
     );
     if (!this.hasBoundingClientRect(list)) {
       this.indicatorVisible.set(false);
-      this.logDebug('toc list is not measurable');
+      
       return;
     }
 
     const visibleIds = this.visibleHeadingIds();
     const startId = visibleIds[0];
     const endId = visibleIds[visibleIds.length - 1];
-    this.logDebug('visibility snapshot', {
-      activeHeadingId: this.activeHeadingId(),
-      visibleHeadingIds: visibleIds,
-      startId,
-      endId,
-      headingCount: this.toc().length,
-    });
+   
     if (!startId || !endId) {
       this.indicatorVisible.set(false);
-      this.logDebug('no visible headings for indicator');
+      
       return;
     }
 
@@ -178,10 +175,7 @@ export class DocsToc {
       !this.hasBoundingClientRect(endLink)
     ) {
       this.indicatorVisible.set(false);
-      this.logDebug('toc links are not measurable', {
-        startId,
-        endId,
-      });
+ 
       return;
     }
 
@@ -194,13 +188,7 @@ export class DocsToc {
     this.indicatorTranslateY.set(top);
     this.indicatorScaleY.set(Math.max(1, height));
     this.indicatorVisible.set(height > 0);
-    this.logDebug('indicator bounds', {
-      top,
-      height,
-      startRectTop: startRect.top,
-      endRectBottom: endRect.bottom,
-      listRectTop: listRect.top,
-    });
+
   }
 
   private hasBoundingClientRect(
@@ -212,16 +200,5 @@ export class DocsToc {
       'getBoundingClientRect' in element &&
       typeof element.getBoundingClientRect === 'function'
     );
-  }
-
-  private logDebug(message: string, data?: Record<string, unknown>): void {
-    if (!this.isBrowser) {
-      return;
-    }
-    if (data) {
-      console.log('[DocsToc]', message, data);
-      return;
-    }
-    console.log('[DocsToc]', message);
   }
 }

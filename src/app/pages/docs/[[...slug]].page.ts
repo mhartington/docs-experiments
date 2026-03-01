@@ -6,19 +6,18 @@ import {
   DocsPage,
   DocsProvider,
 } from '../../../lib/docs';
-import { JsonPipe } from '@angular/common';
+
 @Component({
   selector: 'app-docs-optional-catchall-page',
   standalone: true,
 
   template: `
-  <pre>{{ source.value() | json }}</pre>
    @let page = source.value();
    @if (page) {
       <ng-docs-page [page]="page" [slug]="slug()" [toc]="page.toc ?? []"></ng-docs-page>
     }
   `,
-  imports: [DocsPage, JsonPipe],
+  imports: [DocsPage],
 })
 export default class DocsOptionalCatchAllPageComponent {
   private docsProvider = inject(DocsProvider);

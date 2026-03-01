@@ -3,8 +3,6 @@ title: "Running Tests"
 description: "import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'"
 ---
 
-# Running Tests
-
 Analog supports [Vitest](https://vitest.dev) for running unit tests.
 
 ## Vitest Features

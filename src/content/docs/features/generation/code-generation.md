@@ -1,9 +1,7 @@
 ---
 title: "Code Generation"
-description: "import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'"
+description: "Analog supports automated code generation using Nx Generators and Angular Schematics."
 ---
-
-# Code Generation
 
 Analog supports automated code generation using Nx Generators and Angular Schematics.
 

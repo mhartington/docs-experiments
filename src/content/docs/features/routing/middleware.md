@@ -3,8 +3,6 @@ title: "Middleware"
 description: "Analog supports server-side middleware that can be used to modify requests, check for authentication, send redirects, and more."
 ---
 
-# Middleware
-
 Analog supports server-side middleware that can be used to modify requests, check for authentication, send redirects, and more.
 
 ## Setting up Middleware

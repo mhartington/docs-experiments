@@ -196,6 +196,21 @@
   @apply my-4 overflow-x-auto rounded-lg border border-border/70 bg-muted/30 p-4;
 }
 
+/* Ensure Shiki dual-theme tokens switch in dark mode. */
+@media (prefers-color-scheme: dark) {
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
 .prose-docs hr {
   @apply my-8 border-border/70;
 }
@@ -214,4 +229,70 @@
 
 .prose-docs blockquote {
   @apply border-l-2 border-primary/30 pl-4 italic text-muted-foreground;
+}
+
+.prose-docs .admonition {
+  @apply my-6 rounded-lg border border-border/70 bg-muted/30 px-4 py-3;
+  border-left-width: 4px;
+}
+
+.prose-docs .admonition-title {
+  @apply mb-2 text-sm font-semibold tracking-wide text-foreground;
+}
+
+.prose-docs .admonition > :last-child {
+  @apply mb-0;
+}
+
+.prose-docs .admonition-info {
+  @apply border-l-blue-500 bg-blue-500/8;
+}
+
+.prose-docs .admonition-success {
+  @apply border-l-emerald-500 bg-emerald-500/8;
+}
+
+.prose-docs .admonition-warning {
+  @apply border-l-amber-500 bg-amber-500/10;
+}
+
+.prose-docs .admonition-error {
+  @apply border-l-red-500 bg-red-500/10;
+}
+
+.prose-docs .filetree {
+  @apply my-6 rounded-lg border border-border/70 bg-muted/30 p-4 font-mono text-[13px];
+}
+
+.prose-docs .filetree-title {
+  @apply mb-3 font-sans text-sm font-semibold tracking-wide text-foreground;
+}
+
+.prose-docs .filetree-list {
+  @apply m-0 list-none pl-0;
+}
+
+.prose-docs .filetree-item {
+  @apply mb-1 ml-0 grid grid-cols-[auto_1fr] items-start gap-x-2;
+}
+
+.prose-docs .filetree-item:last-child {
+  @apply mb-0;
+}
+
+.prose-docs .filetree-item > .filetree-list {
+  @apply mt-1 ml-2 border-l-2 border-border/70 pl-4;
+  grid-column: 1 / -1;
+}
+
+.prose-docs .filetree-icon {
+  @apply mr-2 inline-flex h-4 w-4 shrink-0 items-center justify-center text-muted-foreground;
+}
+
+.prose-docs .filetree-icon svg {
+  @apply h-4 w-4;
+}
+
+.prose-docs .filetree-label {
+  @apply text-foreground;
 }

@@ -3,8 +3,6 @@ title: "Routing"
 description: "Analog supports filesystem-based routing on top of the Angular Router."
 ---
 
-# Routing
-
 Analog supports filesystem-based routing on top of the Angular Router.
 
 ## Defining Routes

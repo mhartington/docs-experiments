@@ -5,8 +5,6 @@ description: "import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabIte
 ---
 
 
-# Ionic Framework Integration with Analog
-
 This tutorial guides you through the process of integrating Ionic Framework within your Analog application so you can leverage the power of Ionic's iOS and Android components in your applications.
 
 ## Step 1: Install Ionic Framework

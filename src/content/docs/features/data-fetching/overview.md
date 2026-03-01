@@ -3,8 +3,6 @@ title: "Overview"
 description: "Data fetching in Analog builds on top of concepts in Angular, such as using HttpClient for making API requests."
 ---
 
-# Overview
-
 Data fetching in Analog builds on top of concepts in Angular, such as using `HttpClient` for making API requests.
 
 ## Using HttpClient

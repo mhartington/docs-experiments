@@ -5,8 +5,6 @@ description: "import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabIte
 
 
 
-# Building an Angular Library
-
 Angular libraries are built for supporting many different services and functionality. Angular libraries can be built using Vite that can be published to npm.
 
 ## Creating a Library

@@ -4,8 +4,6 @@ title: "Support"
 description: "Whether you're a solo developer or a large enterprise, different options are available!"
 ---
 
-# Support
-
 Whether you're a solo developer or a large enterprise, different options are available!
 
 ## Paid Support

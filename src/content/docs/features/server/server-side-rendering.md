@@ -3,8 +3,6 @@ title: "Server Side Rendering"
 description: "Analog supports server-side rendering during development and building for production."
 ---
 
-# Server Side Rendering
-
 Analog supports server-side rendering during development and building for production.
 
 ## Transforming Packages for SSR Compatibility

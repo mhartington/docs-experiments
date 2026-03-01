@@ -3,8 +3,6 @@ title: "Version Compatibility"
 description: "Analog is compatible across multiple versions of Angular and Vite."
 ---
 
-# Version Compatibility
-
 Analog is compatible across multiple versions of Angular and Vite.
 
 Its always recommended to use the latest version of Analog because there are bug fixes and features continually being added.

@@ -9,7 +9,7 @@ import {
   inject,
   provideBrowserGlobalErrorListeners,
   provideAppInitializer,
-provideZonelessChangeDetection,
+  provideZonelessChangeDetection,
 } from '@angular/core';
 import {
   provideClientHydration,
@@ -46,13 +46,6 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(withEventReplay()),
     provideContent(
       withMarkdownRenderer(),
-      withShikiHighlighter({
-        theme: 'github-light',
-        themes: {
-          light: 'github-light',
-          dark: 'github-dark',
-        },
-      }),
       withDocumentationSource<DocsAttributes>({
         dir: 'src/content/docs',
         baseUrl: '/docs',

@@ -3,8 +3,6 @@ title: "Server-Side Data Fetching"
 description: "Analog supports fetching data from the server before loading a page."
 ---
 
-# Server-Side Data Fetching
-
 Analog supports fetching data from the server before loading a page. This can be achieved by defining an async `load` function in `.server.ts` file of the page.
 
 ## Fetching the Data

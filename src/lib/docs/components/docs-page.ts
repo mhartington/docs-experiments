@@ -17,7 +17,7 @@ import { DocsTocCollapsed } from './docs-toc-collapsed';
     @if (pageData) {
       <ng-docs-toc-collapsed [toc]="toc()" />
       <div class="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]">
-        <article class="min-w-0 flex-1 px-4 py-6 md:px-8">
+        <article class="min-w-0 flex-1 px-16 y-6 md:px-8">
           
           <header class="mb-8 border-b border-border/70 pb-6">
             <p class="mb-2 text-sm font-medium text-primary">{{ sectionLabel() }}</p>
@@ -27,7 +27,7 @@ import { DocsTocCollapsed } from './docs-toc-collapsed';
             }
           </header>
 
-          <div #contentHost>
+          <div>
             <analog-markdown class="prose-docs max-w-none" [content]="pageData['content']"></analog-markdown>
           </div>
         </article>

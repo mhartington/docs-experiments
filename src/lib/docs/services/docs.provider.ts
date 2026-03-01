@@ -84,7 +84,6 @@ export class DocsProvider implements DocsApi {
     try {
       const files = injectContentFiles((f) => f.filename.includes(dir));
       this.pageTreeRoot = this.createRootTree(this.resolveTreeRootName(dir));
-      console.log(this.pageTreeRoot);
       files.forEach((file) => this.registerContentFile(file as any));
     } catch (e) {
       console.warn('DocsProvider: unable to load documentation source', e);
@@ -139,7 +138,7 @@ export class DocsProvider implements DocsApi {
       const relative = this.pathRelativeToContentDir(filename);
       return relative
         .replace(/^\/+/, '')
-        .replace(/\.(md|mdx|markdown)$/i, '')
+        .replace(/\.(md|mdx|markdown|agx)$/i, '')
         .replace(/(?:^|\/)index$/i, '');
     } catch {
       return '';
@@ -154,7 +153,7 @@ export class DocsProvider implements DocsApi {
   /** Checks whether the source file is an index document. */
   private isIndexFile(filename: string): boolean {
     const normalized = filename.replace(/\\/g, '/');
-    return /(?:^|\/)index\.(md|mdx|markdown)$/i.test(normalized);
+    return /(?:^|\/)index\.(md|mdx|markdown|agx)$/i.test(normalized);
   }
 
   /** Inserts a doc into the nested tree structure, creating folders/pages along the slug path. */

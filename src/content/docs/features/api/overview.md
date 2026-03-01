@@ -33,7 +33,9 @@ export default defineEventHandler((event) => {
 });
 ```
 
-**Note:** For SSG content, set Analog to prerender an API route to make it available as prerendered content:
+:::info[Note]
+For SSG content, set Analog to prerender an API route to make it available as prerendered content
+:::
 
 ```ts
 // vite.config.ts

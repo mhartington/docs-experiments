@@ -38,7 +38,7 @@ import { DocsTreeRoot, NavItem } from '../models';
       }
 
       <aside
-        class="fixed bottom-0 left-0 top-14 z-40 w-96 border-r border-border/70 bg-background transition-transform duration-200 ease-out md:col-start-1 md:sticky md:top-14 md:h-[calc(100vh-3.5rem)] md:translate-x-0"
+        class="fixed bottom-0 left-0 top-14 z-40 border-r border-border/70 bg-background transition-transform duration-200 ease-out md:col-start-1 md:sticky md:top-14 md:h-[calc(100vh-3.5rem)] md:translate-x-0"
         [class.translate-x-0]="mobileSidebarOpen()"
         [class.-translate-x-full]="!mobileSidebarOpen()"
       >

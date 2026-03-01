@@ -4,8 +4,6 @@ title: "Getting Started"
 description: "import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'"
 ---
 
-# Getting Started
-
 Creating an Analog project can be done with minimal steps.
 
 ## System Requirements
