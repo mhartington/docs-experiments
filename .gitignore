@@ -45,3 +45,6 @@ Thumbs.db
 
 # Environment files
 .env*
+
+# Local Netlify folder
+.netlify
