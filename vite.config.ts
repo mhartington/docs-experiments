@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
             defaultColor: false,
           },
           highlighter: {
-            additionalLangs: ['markdown', 'diff', 'mermaid'],
+            additionalLangs: ['markdown', 'diff', 'mermaid', 'yaml', 'bash', 'toml'],
             themes: ['github-light', 'github-dark'],
           },
         },

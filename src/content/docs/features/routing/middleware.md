@@ -1,9 +1,9 @@
 ---
-title: 'Middleware'
-description: 'Use server-side middleware to handle and modify requests'
+title: "Middleware"
+description: "Analog supports server-side middleware that can be used to modify requests, check for authentication, send redirects, and more."
 ---
 
-<!-- # Middleware -->
+# Middleware
 
 Analog supports server-side middleware that can be used to modify requests, check for authentication, send redirects, and more.
 

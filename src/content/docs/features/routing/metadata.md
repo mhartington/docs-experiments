@@ -1,15 +1,15 @@
 ---
-title: 'Route Metadata'
-description: 'Configure route titles, redirects, and meta tags'
+title: "Route Metadata"
+description: "Additional metadata to add to the generated route config for each route can be done using the RouteMeta type."
 ---
 
-
+# Route Metadata
 
 Additional metadata to add to the generated route config for each route can be done using the `RouteMeta` type. This is where you can define the page title, any necessary guards, resolvers, providers, and more.
 
 ## Defining Route Metadata
 
-```angular-ts
+```ts
 import { Component } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
 
@@ -60,7 +60,7 @@ Redirect route files should not export a component.
 
 It's also possible to define nested redirect routes. For the following file structure:
 
-```txt
+```
 src/
 └── app/
     └── pages/

@@ -1,9 +1,9 @@
 ---
-title: 'Overview'
-description: 'Filesystem-based routing on top of the Angular Router'
+title: "Routing"
+description: "Analog supports filesystem-based routing on top of the Angular Router."
 ---
 
-<!-- # Routing -->
+# Routing
 
 Analog supports filesystem-based routing on top of the Angular Router.
 
@@ -12,7 +12,9 @@ Analog supports filesystem-based routing on top of the Angular Router.
 Routes are defined using folders and files in the `src/app/pages` folder. Only files ending with `.page.ts` are collected and used to build the set of routes.
 
 :::info
+
 Route components **must** be defined as the default export and all route components are **lazy-loaded**.
+
 :::
 
 There are 5 primary types of routes:

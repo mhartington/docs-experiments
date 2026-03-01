@@ -9,23 +9,7 @@ import { AsyncPipe } from '@angular/common';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <!-- <ul>
-      <li><a routerLink="/docs">Docs (base)</a></li>
-      <li><a routerLink="/docs/intro">Docs /intro</a></li>
-      <li>
-        <a routerLink="/docs/guide/">Docs /guide</a>
-      </li>
-      <li>
-        <a routerLink="/docs/guide/getting-started"
-          >Docs /guide/getting-started</a
-        >
-      </li>
-      <li>
-        <a routerLink="/docs/reference/api/nested/path"
-          >Docs /reference/api/nested/path</a
-        >
-      </li>
-    </ul> -->
+   
   `,
 })
 export default class DocsIndexPageComponent {}

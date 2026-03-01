@@ -63,7 +63,7 @@ export class DocsProvider implements DocsApi {
 
 
   getPage<T extends Record<string, any>>(slug: Signal<string>): ReturnType<typeof contentFileResource<T>> {
-    const filePath = computed(() => this.docsOptions?.baseUrl + '/' + slug());
+    const filePath = computed(() => this.resolvePageUrlFromSlug(slug()));
     return contentFileResource<T>(filePath);
   }
 
@@ -84,6 +84,7 @@ export class DocsProvider implements DocsApi {
     try {
       const files = injectContentFiles((f) => f.filename.includes(dir));
       this.pageTreeRoot = this.createRootTree(this.resolveTreeRootName(dir));
+      console.log(this.pageTreeRoot);
       files.forEach((file) => this.registerContentFile(file as any));
     } catch (e) {
       console.warn('DocsProvider: unable to load documentation source', e);
@@ -253,11 +254,6 @@ export class DocsProvider implements DocsApi {
     return (this.docsOptions?.dir || 'src/content/docs').replace(/^\/+|\/+$/g, '');
   }
 
-  /** Returns only the last path segment of the content directory. */
-  private get contentDirRoot(): string {
-    return this.contentDir.split('/').filter(Boolean).pop() || '';
-  }
-
   /** Returns the normalized public base URL used for docs page links. */
   private get baseUrl(): string {
     return (this.docsOptions?.baseUrl || '/docs').replace(/\/+$/g, '');
@@ -271,48 +267,23 @@ export class DocsProvider implements DocsApi {
     const relative = idx !== -1 ? normalized.slice(idx + configuredDir.length) : normalized;
     return relative.replace(/^\/+/, '');
   }
-
-  /** Finds the first existing content module path for a given normalized slug. */
-  private findContentPath(filesMap: Record<string, () => Promise<unknown>>, normalizedSlug: string): string | undefined {
-    const prefix = `/${this.contentDir}`;
-    const slugCandidates = this.buildSlugCandidates(normalizedSlug);
-    const candidates = this.buildCandidatePaths(prefix, slugCandidates);
-
-    for (const candidatePath of candidates) {
-      if (candidatePath in filesMap) {
-        return candidatePath;
-      }
-    }
-    return undefined;
+  /** Resolves a route slug to a registered docs page URL. */
+  private resolvePageUrlFromSlug(routeSlug: string): string {
+    const normalizedSlug = this.normalizeRouteSlug(routeSlug);
+    const matchedDoc = this.docsRegistry.get(normalizedSlug);
+    return this.buildPageUrl(matchedDoc?.slug ?? normalizedSlug);
   }
 
-  /** Generates possible slug variants to support both full and content-root-relative lookups. */
-  private buildSlugCandidates(normalizedSlug: string): string[] {
-    const candidates = new Set<string>([normalizedSlug]);
+  /** Normalizes incoming route slugs to match docs registry keys. */
+  private normalizeRouteSlug(routeSlug: string): string {
+    const normalized = this.normalizeSlug(routeSlug);
+    const baseSegment = this.normalizeSlug(this.baseUrl);
 
-    if (this.contentDirRoot && normalizedSlug.startsWith(`${this.contentDirRoot}/`)) {
-      candidates.add(normalizedSlug.slice(this.contentDirRoot.length + 1));
-    }
-    if (!normalizedSlug || (this.contentDirRoot && normalizedSlug === this.contentDirRoot)) {
-      candidates.add('');
+    if (baseSegment && (normalized === baseSegment || normalized.startsWith(`${baseSegment}/`))) {
+      return normalized.slice(baseSegment.length).replace(/^\/+/, '');
     }
 
-    return Array.from(candidates);
-  }
-
-  /** Expands slug candidates into concrete file paths checked against the content module map. */
-  private buildCandidatePaths(prefix: string, slugs: string[]): string[] {
-    const candidates: string[] = [];
-    for (const slug of slugs) {
-      const clean = this.normalizeSlug(slug);
-      if (!clean) {
-        candidates.push(`${prefix}/index.md`, `${prefix}/index.agx`);
-        continue;
-      }
-
-      candidates.push(`${prefix}/${clean}.md`, `${prefix}/${clean}.agx`, `${prefix}/${clean}/index.md`, `${prefix}/${clean}/index.agx`);
-    }
-    return candidates;
+    return normalized;
   }
 
   /** Builds a docs page URL by combining the configured base URL and path key. */

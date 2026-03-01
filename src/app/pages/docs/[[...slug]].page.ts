@@ -12,12 +12,13 @@ import { JsonPipe } from '@angular/common';
   standalone: true,
 
   template: `
+  <pre>{{ source.value() | json }}</pre>
    @let page = source.value();
    @if (page) {
       <ng-docs-page [page]="page" [slug]="slug()" [toc]="page.toc ?? []"></ng-docs-page>
     }
   `,
-  imports: [DocsPage],
+  imports: [DocsPage, JsonPipe],
 })
 export default class DocsOptionalCatchAllPageComponent {
   private docsProvider = inject(DocsProvider);
@@ -29,5 +30,6 @@ export default class DocsOptionalCatchAllPageComponent {
   
   readonly slug = computed(() => this.paramMap()?.get('slug') ?? '');
 
-  readonly source = this.docsProvider.getPage<Doc>(this.slug);
+  readonly source = this.docsProvider.getPage<Doc>(this.slug)
+  
 }

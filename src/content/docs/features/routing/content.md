@@ -1,6 +1,6 @@
 ---
-title: 'Content Routes'
-description: 'Define routes and content files with markdown frontmatter'
+title: "Content Routes"
+description: "Analog also supports using markdown content as routes, and rendering markdown content in components."
 ---
 
 Analog also supports using markdown content as routes, and rendering markdown content in components.
@@ -48,7 +48,7 @@ Content routes include support for frontmatter, metatags, and syntax highlightin
 
 The example route below in `src/app/pages/about.md` defines an `/about` route.
 
-```markdown
+```md
 ---
 title: About
 meta:
@@ -69,7 +69,7 @@ Analog is a meta-framework for Angular.
 
 Analog supports syntax highlighting with PrismJS. To enable syntax highlighting with `PrismJS`, add `withPrismHighlighter()` to the `provideContent()` function in `app.config.ts`.
 
-```diff
+```diff-ts
 import { ApplicationConfig } from '@angular/core';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 + import { withPrismHighlighter } from '@analogjs/content/prism-highlighter';
@@ -122,17 +122,7 @@ import 'prismjs/plugins/diff-highlight/prism-diff-highlight';
 
 Use the `diff` language tag to highlight them or `diff-<language>` to highlight the diff changes in a specific language.
 
-````
-```diff
-- This is a sentence.
-+ This is a longer sentence.
-```
 
-```diff-typescript
-- const foo = 'bar';
-+ const foo = 'baz';
-```
-````
 
 To highlight changed line backgrounds instead of just the text, add this import to your global stylesheet:
 
@@ -237,7 +227,7 @@ By default, `shikiOptions` has the following options.
 
 For more flexibility, markdown content files can be provided in the `src/content` folder. Here you can list markdown files such as blog posts.
 
-```
+```md
 ---
 title: My First Post
 slug: 2022-12-27-my-first-post
