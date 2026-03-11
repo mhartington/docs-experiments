@@ -1,8 +1,7 @@
 # example netlify.toml
 [build]
-  command = "npm run build"
-  functions = "netlify/functions"
-  publish = "dist/analog/public"
+  command = "npx nx build analog-docs"
+  publish = "apps/analog-docs/dist/client"
 
 [[redirects]]
   from = "/*"

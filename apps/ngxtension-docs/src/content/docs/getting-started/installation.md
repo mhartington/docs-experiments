@@ -1,0 +1,42 @@
+---
+title: Installation
+description: How to add ngxtension to your project
+sidebar:
+  order: 2
+---
+
+### Automatic
+
+```shell
+npm install -D ngxtension-plugin
+```
+
+#### ng
+
+```shell title="Invoking init generator"
+ng g ngxtension-plugin:init
+```
+
+#### nx
+
+```shell title="Invoking init generator"
+nx g ngxtension-plugin:init
+```
+
+### Manual
+
+Install `ngxtension` using the above command then turn `skipLibCheck: true` on the project's root `tsconfig.json`
+
+> For Nx, it might be `tsconfig.base.json`
+
+## Compatibility Matrix
+
+| ngxtension Version | Release Date | Angular Version Support |
+| ------------------ | ------------ | ----------------------- |
+| **7.x**            | 2025-09-12   | >=19.0.0                |
+| **6.x**            | 2025-09-12   | >=16.0.0                |
+| **5.x**            | 2025-03-14   | >=16.0.0                |
+| **4.x**            | 2024-07-15   | >=16.0.0                |
+| **3.x**            | 2024-04-24   | >=16.0.0                |
+| **2.x**            | 2024-02-02   | >=16.0.0                |
+| **1.x**            | 2023-11-09   | >=16.0.0                |

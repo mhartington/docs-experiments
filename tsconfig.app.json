@@ -1,14 +1,7 @@
 /* To learn more about this file see: https://angular.io/config/tsconfig. */
 {
-  "extends": "./tsconfig.json",
+  "extends": "./apps/analog-docs/tsconfig.app.json",
   "compilerOptions": {
-    "outDir": "./out-tsc/app",
-    "types": []
-  },
-  "files": ["src/main.ts", "src/main.server.ts"],
-  "include": [
-    "src/**/*.d.ts",
-    "src/app/pages/**/*.page.ts",
-    "src/server/middleware/**/*.ts"
-  ]
+    "outDir": "./out-tsc/app"
+  }
 }

@@ -1,0 +1,45 @@
+{
+  "name": "ngxtension-docs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/ngxtension-docs/src",
+  "tags": ["type:app", "scope:docs"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/ngxtension-docs",
+        "command": "vite"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/ngxtension-docs",
+        "command": "vite build"
+      },
+      "outputs": ["{workspaceRoot}/apps/ngxtension-docs/dist"]
+    },
+    "watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/ngxtension-docs",
+        "command": "vite build --watch"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/ngxtension-docs",
+        "command": "vitest run"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/ngxtension-docs",
+        "command": "node dist/analog/server/index.mjs"
+      }
+    }
+  }
+}

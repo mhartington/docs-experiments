@@ -1,0 +1,45 @@
+{
+  "name": "analog-docs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/analog-docs/src",
+  "tags": ["type:app", "scope:docs"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/analog-docs",
+        "command": "vite"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/analog-docs",
+        "command": "vite build"
+      },
+      "outputs": ["{workspaceRoot}/apps/analog-docs/dist"]
+    },
+    "watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/analog-docs",
+        "command": "vite build --watch"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/analog-docs",
+        "command": "vitest run"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/analog-docs",
+        "command": "node dist/analog/server/index.mjs"
+      }
+    }
+  }
+}
